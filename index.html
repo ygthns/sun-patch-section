@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the sun lands · A window in section</title>
+<meta name="description" content="Move the sun, extend a canopy and trace a patch of direct sunlight across a six metre room. Compare two architectural sections and save a drawing.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f36;--paper:#f7f5ed;--rust:#a13b20;--line:#bfcbc7;--soft:#485e61}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:32px 4%}
+header,.bar,.actions,.caption,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:3px solid;padding-top:12px}
+.minor,h2,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+header b{display:inline-flex;align-items:center;gap:10px}
+header b:before{content:"";width:21px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e6922c 50%,var(--ink) 50%)}
+h1,h3,.measure{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.045em}
+h1{font-size:clamp(44px,6.5vw,84px);margin:32px 0 10px}
+.lede{color:var(--soft);font-size:18px;max-width:65ch;margin:0 0 28px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 265px;border-block:1px solid var(--ink)}
+figure{margin:0;min-width:0;padding:20px 20px 20px 0}
+.bar{gap:8px}
+.bar div,.actions{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 14px/1.3 system-ui,sans-serif;color:inherit;padding:10px 12px;border:1px solid var(--line);background:transparent;border-radius:4px;cursor:pointer}
+button:hover,button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button.primary:hover{background:var(--rust)}
+:focus-visible{outline:3px solid #b44827;outline-offset:3px}
+#drawing svg{display:block;width:100%;height:auto;margin:10px 0}
+.caption{font-size:14px;color:var(--soft);justify-content:start;gap:8px 22px}
+.caption span:before{content:"";display:inline-block;width:23px;margin-right:7px;vertical-align:middle;border-top:5px solid #ce4b22}
+.caption span+span:before{border-top:3px dashed #17716c}
+aside{border-left:1px solid var(--line);padding:24px 0 24px 22px}
+h2{margin:0 0 22px}
+label{font-weight:550;font-size:15px}
+output{font-variant-numeric:tabular-nums;color:var(--rust)}
+input{width:100%;margin:6px 0 16px;accent-color:var(--rust);height:26px;cursor:pointer}
+.actions{padding-top:6px;justify-content:start}
+#memory{font-size:14px;color:var(--soft);margin:12px 0 0}
+.results{display:grid;grid-template-columns:1fr 1fr 2fr;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.measure{display:block;font-size:clamp(29px,4vw,46px);margin-top:8px}
+#interpretation{margin:0;font-size:17px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:30px 0 18px}
+h3{font-size:30px;letter-spacing:-.03em;margin:0}
+p{margin:12px 0}
+a{color:var(--rust);text-decoration-thickness:1px;text-underline-offset:3px}
+details{border-block:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:600}
+footer{font-size:14px;color:var(--soft);padding-top:18px}
+@media(max-width:880px){
+.workspace{display:flex;flex-direction:column}
+figure{padding:15px 0}
+aside{padding:16px 0;border:0;border-top:1px solid var(--line)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+aside h2{display:none}
+.results{grid-template-columns:1fr 1fr}
+#interpretation{grid-column:1/-1}
+}
+@media(max-width:590px){
+main{padding:18px 4%}
+header,.minor{font-size:10px}
+h1{margin-top:24px}
+.lede{font-size:16px;margin-bottom:18px}
+.controls,.notes{display:block}
+input{margin:0 0 8px}
+h3{margin-top:20px}
+.notes{padding-top:6px}
+.caption{font-size:12px}
+.bar div{width:100%}
+.bar button{flex:1}
+}
+@media print{button,input,summary{display:none}.workspace{display:block}aside{display:none}main{padding:0}h1{font-size:40px}figure{max-width:680px;margin:auto}.notes{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Section studies</b><span>01 &nbsp; / &nbsp; Direct sunlight</span></header>
+<h1>Where the sun lands</h1>
+<p class="lede">Pull a canopy out over a window. Which edge of the sunlit patch moves first? Try it at three different sun angles, then save both outlines in one drawing.</p>
+<section class="workspace" aria-label="Interactive window section">
+<figure>
+<div class="bar"><span class="minor">Section A &nbsp; / &nbsp; Room depth 6 m</span>
+<div role="group" aria-label="Sun altitude presets">
+<button data-angle="15">Low · 15°</button><button data-angle="35">Mid · 35°</button><button data-angle="65">High · 65°</button>
+</div></div>
+<div id="drawing"></div>
+<noscript>Enable JavaScript to draw the section. The exercise and geometry are available below.</noscript>
+<figcaption class="caption"><span>Direct sun</span><span>Pinned section</span></figcaption>
+</figure>
+<aside>
+<h2>Change the section</h2>
+<div class="controls">
+<div><label for="angle">Sun altitude <output id="angleVal" for="angle">35°</output></label><input id="angle" type="range" min="10" max="80" step="1" value="35"></div>
+<div><label for="depth">Canopy depth <output id="depthVal" for="depth">0.75 m</output></label><input id="depth" type="range" min="0" max="1.8" step=".05" value=".75"></div>
+<div><label for="sill">Sill height <output id="sillVal" for="sill">0.80 m</output></label><input id="sill" type="range" min="0" max="1.5" step=".05" value=".8"></div>
+</div>
+<div class="actions">
+<button class="primary" id="pin">Pin section</button><button id="reset">Reset</button>
+<button id="save">Save drawing ↓ SVG</button>
+</div>
+<p id="memory" role="status">Pin a reading to keep its outline while you change the controls.</p>
+</aside>
+</section>
+<section class="results" aria-label="Section readings" aria-live="polite" aria-atomic="true">
+<div><span class="minor">Sunlit floor length</span><span class="measure" id="length"></span></div>
+<div><span class="minor">Full shade from</span><span class="measure" id="cutoff"></span></div>
+<p id="interpretation"></p>
+</section>
+<div class="notes">
+<section><h3>Try a half metre</h3>
+<p>Reset the drawing and pin that view. Increase the canopy from 0.75 m to 1.25 m. The far edge retreats by exactly half a metre. The near edge stays put because the sill still catches the same ray.</p>
+<p>Now choose 15° and raise the sill to 1.50 m. Only 40 cm of floor catches the sun. Follow the light up the back wall. A short patch on the floor can mean that the sun reaches farther into the room than the floor allows.</p></section>
+<section><h3>From a desk in Abu Dhabi</h3>
+<p>In <a href="https://archandstructure.com/story/al-bahr-moving-shade">A façade that keeps different hours on each side</a>, ARCH &amp; STRUCTURE invites readers to picture the changing shadow at a desk in Al Bahr Towers.</p>
+<p>Those towers have folding shades. This exercise takes the question into a simpler room, with one fixed horizontal canopy. What can you tell from two views that a single drawing leaves out?</p><p>For a second sketch, turn to <a href="https://archandstructure.com/story/kimbell-two-roofs-for-daylight">Two ways to borrow the Texas sky</a>. Where would you begin tracing the light if the opening were overhead?</p></section>
+</div>
+<details><summary>How to draw it by hand</summary>
+<p>Draw a 6 m floor, a 3 m ceiling and a window head 2.40 m above the floor. Set the underside of the canopy level with the head. Draw parallel rays down to the right at the chosen angle above the horizontal, one through the sill and one through the outer tip of the canopy.</p>
+<p>Let <i>t</i> be the tangent of the sun altitude. The two rays meet an extended floor line at <i>sill height / t</i> and <i>2.40 / t − canopy depth</i>, measured from the window. Clip that interval to the room. If the second point falls at or before the first, the canopy shades the opening completely. A zero depth canopy gives no shade.</p>
+<p>In plan, the rays meet the window at right angles. The section assumes a thin wall, clear opening, opaque canopy and no obstructions. It ignores reflected light, diffuse sky light, glazing losses and heat transfer. The angles are illustrative and have no assigned location or time. Readings are rounded.</p></details>
+<footer>A drawing exercise for readers of <a href="https://archandstructure.com/">ARCH &amp; STRUCTURE</a>. All dimensions belong to this imaginary room.</footer>
+</main>
+<script>
+'use strict';
+const H=2.4, R=6;
+const metres=n=>n.toFixed(2)+' m';
+function project(angle,depth,sill) {
+  const t=Math.tan(angle*Math.PI/180);
+  const top=H-depth*t;
+  const full=top<=sill+1e-10;
+  const start=Math.min(R,sill/t), end=Math.max(0,Math.min(R,top/t));
+  const lower=Math.max(0,sill-R*t), upper=Math.max(0,top-R*t);
+  const cutoff=Math.atan2(H-sill,depth)*180/Math.PI;
+  const length=full?0:Math.max(0,end-start);
+  return {angle,depth,sill,t,top,full,start,end,lower,upper,cutoff,length};
+}
+function explain(p) {
+  if(p.full) return 'The canopy shades the whole opening. No direct ray enters the room.';
+  if(!p.length) return 'All the direct sun falls on the back wall, from '+metres(p.lower)+' to '+metres(p.upper)+' above the floor.';
+  return 'Sunlight falls between '+metres(p.start)+' and '+metres(p.end)+' from the window.'+
+    (p.upper>1e-9?' It also climbs '+metres(p.upper)+' up the back wall.':'');
+}
+function caption(p) {return p.angle+'°  ·  canopy '+metres(p.depth)+'  ·  sill '+metres(p.sill)}
+function section(p,pinned) {
+  const X=m=>235+98*m, Y=m=>365-98*m;
+  const point=(x,y)=>X(x)+','+Y(y);
+  const trace=q=>{
+    if(q.full) return '';
+    const floor=q.length>0?point(q.start,0)+' '+(q.upper>0?point(R,0)+' ':''):'';
+    return 'M'+point(0,q.sill)+' L'+floor+point(q.end,q.upper)+' '+point(0,q.top)+'Z';
+  };
+  const line=(x1,y1,x2,y2,attrs='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+  const text=(x,y,s,attrs='')=>'<text x="'+x+'" y="'+y+'" '+attrs+'>'+s+'</text>';
+  const path=(d,opts)=>'<path d="'+d+'" '+opts+'/>';
+  const rays=[];
+  for(let i=0;i<=6;i++){
+    const h=p.sill+(Math.max(p.sill,p.top)-p.sill)*i/6;
+    const a=p.full?-p.depth:0,b=p.full?H:h;
+    const reach=Math.min(a+2.3,(3.55-b)/p.t);
+    rays.push(line(X(a-reach),Y(b+reach*p.t),X(a),Y(b),'stroke="#b4651b" stroke-width="1.6"'));
+    if(p.full) break;
+    if(i===0||i===6) rays.push(line(X(0),Y(h),X(Math.min(R,h/p.t)),Y(Math.max(0,h-R*p.t)),'stroke="#af581e" stroke-width="1.8"'));
+  }
+  const outline=pinned&&!pinned.full?path(trace(pinned),'stroke="#17716c" stroke-width="3" stroke-dasharray="9 6" fill="none"'):'';
+  const wall=p.upper>0&&!p.full?line(X(R),Y(p.lower),X(R),Y(p.upper),'stroke="#ce4b22" stroke-width="8"'):'';
+  const floor=p.length?line(X(p.start),Y(0),X(p.end),Y(0),'stroke="#ce4b22" stroke-width="8"'):'';
+  const ticks=Array.from({length:7},(_,i)=>line(X(i),383,X(i),393,'stroke="#172f36" stroke-width="2"')+text(X(i),416,i+(i===6?' m':''),'text-anchor="middle"')).join('');
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="492" viewBox="0 0 900 492" role="img" aria-labelledby="drawingTitle drawingDesc" font-family="monospace" font-size="19" fill="#172f36">',
+    '<title id="drawingTitle">Window section at '+p.angle+'° sun altitude</title><desc id="drawingDesc">'+explain(p)+'</desc>',
+    '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#172f36" stroke-width="1.5"/></pattern></defs>',
+    '<rect width="900" height="492" fill="#f7f5ed"/>',
+    '<rect x="235" y="71" width="588" height="294" fill="#fffef8"/>',
+    text(235,32,'WINDOW HEAD  2.40 m'),text(823,32,'CEILING  3.00 m','text-anchor="end"'),
+    Array.from({length:5},(_,i)=>line(X(i+1),71,X(i+1),365,'stroke="#d8ddd7" stroke-dasharray="5 6"')).join(''),
+    p.full?'':path(trace(p),'fill="#ffda78" fill-opacity=".83"'),
+    rays.join(''),
+    path('M235 129.8V71H823V365H235V'+Y(p.sill)+'H219V381H839V55H219V129.8Z','stroke="#172f36" stroke-width="2" fill="url(#hatch)"'),
+    line(235,129.8,235,Y(p.sill),'stroke="#538785" stroke-width="2" stroke-dasharray="4 4"'),
+    p.depth?'<rect x="'+X(-p.depth)+'" y="120.8" width="'+(p.depth*98)+'" height="9" fill="#172f36"/>':'',
+    line(20,365,219,365,'stroke="#172f36" stroke-width="2"'),
+    floor,wall,outline,
+    pinned?line(X(-pinned.depth),114,235,114,'stroke="#17716c" stroke-width="3" stroke-dasharray="9 6"'):'',
+    ticks,text(24,416,p.angle+'° SUN','fill="#924322" font-weight="bold"'),
+    text(24,453,'NOW    '+caption(p)+'  ·  sunlit '+metres(p.length)),
+    pinned?text(24,482,'PIN    '+caption(pinned)+'  ·  sunlit '+metres(pinned.length),'fill="#17716c"'):'',
+    '</svg>'
+  ].join('');
+}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let pinned=null,current,drawing;
+const presets=[...document.querySelectorAll('[data-angle]')];
+function render(){
+  current=project(+el('angle').value,+el('depth').value,+el('sill').value);
+  const p=current;
+  el('angleVal').textContent=p.angle+'°';
+  el('depthVal').textContent=metres(p.depth);
+  el('sillVal').textContent=metres(p.sill);
+  el('length').textContent=metres(p.length);
+  el('cutoff').textContent=p.depth?p.cutoff.toFixed(1)+'°':'No canopy';
+  el('interpretation').textContent=explain(p);
+  el('pin').textContent=pinned?'Clear pin':'Pin section';
+  el('memory').textContent=pinned?'Pinned at '+caption(pinned)+'. '+explain(pinned):'Pin a reading to keep its outline while you change the controls.';
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.angle===p.angle)));
+  drawing=section(p,pinned);
+  el('drawing').innerHTML=drawing;
+}
+for(const id of ['angle','depth','sill']) el(id).addEventListener('input',render);
+presets.forEach(b=>b.onclick=()=>{el('angle').value=b.dataset.angle;render()});
+el('pin').onclick=()=>{pinned=pinned?null:current;render()};
+el('reset').onclick=()=>{
+  for(const id of ['angle','depth','sill']) el(id).value=el(id).defaultValue;
+  pinned=null;render();
+};
+el('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([drawing],{type:'image/svg+xml'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='sun-section-'+current.angle+'deg.svg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+render();
+</script>
+</body>
+</html>
